@@ -1,0 +1,664 @@
+/* Projects: an endless curved row of project cards, and a full-screen detail view. Tokens come from hero.css. */
+
+.nb-proj {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(20px, 4vh, 44px);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 104px 0 56px;
+  overflow: hidden;
+  color: var(--tone-fg);
+  font-family: var(--nb-sans);
+  transition: color 400ms ease;
+}
+
+/* the centred project, blurred into the ground; faded out at the edges into the page colour */
+.nb-proj__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 72%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 72%, transparent);
+}
+.nb-proj__glowItem {
+  position: absolute;
+  inset: -10%;
+  width: 120%;
+  height: 120%;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+.nb-proj__glowItem.is-on {
+  opacity: 0.34;
+}
+
+.nb-proj__head {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 var(--nb-gutter);
+}
+.nb-proj__title {
+  margin: 0;
+  font-family: var(--nb-display);
+  font-weight: 400;
+  font-size: clamp(38px, 3.5vw, 54px);
+  line-height: 1;
+}
+.nb-proj__title span {
+  color: var(--nb-accent);
+}
+
+/* ---------- the row ---------- */
+
+.nb-proj__band {
+  --gap: clamp(16px, 2vw, 32px);
+  --card-w: min(calc(clamp(220px, 42vh, 460px) * 1.6), 60vw);
+  position: relative;
+  height: calc(var(--card-w) / 1.6);
+  perspective: 1100px;
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 900ms ease,
+    transform 1100ms var(--nb-ease);
+}
+.nb-proj.is-seen .nb-proj__band {
+  opacity: 1;
+  transform: none;
+}
+.nb-proj__band.is-dragging {
+  cursor: grabbing;
+}
+.nb-proj__ring {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  /* the chosen card sits behind this layer's plane, so the layer must let clicks through */
+  pointer-events: none;
+}
+.nb-proj__card {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--card-w);
+  height: 100%;
+  margin: 0 0 0 calc(var(--card-w) / -2);
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: inherit;
+  pointer-events: auto;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+/* the card whose picture is out in the detail view */
+.nb-proj__card.is-lifted {
+  opacity: 0;
+}
+.nb-proj__card:focus-visible {
+  outline: 2px solid var(--nb-accent);
+  outline-offset: 6px;
+}
+.nb-proj__card:hover .nb-pv img,
+.nb-proj__card:hover .nb-pv__name {
+  transform: scale(1.025);
+}
+.nb-proj__band.is-dragging .nb-pv img,
+.nb-proj__band.is-dragging .nb-pv__name {
+  transform: none;
+}
+
+/* the chosen card: an accent outline that settles round it, and a round "open" badge */
+.nb-proj__card::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border: 1.5px solid var(--nb-accent);
+  border-radius: 24px;
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 350ms ease,
+    transform 700ms var(--nb-ease);
+  pointer-events: none;
+}
+.nb-proj__card.is-active::before {
+  opacity: 1;
+  transform: none;
+}
+.nb-proj__shade {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: #0b0806;
+  opacity: 0;
+  pointer-events: none;
+}
+.nb-proj__open {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--nb-paper);
+  color: #131313;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 300ms ease,
+    transform 500ms var(--nb-ease);
+  pointer-events: none;
+}
+.nb-proj__card.is-active .nb-proj__open {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+.nb-proj__card.is-active:hover .nb-proj__open svg {
+  transform: rotate(45deg);
+}
+.nb-proj__open svg {
+  transition: transform 400ms var(--nb-ease);
+}
+.nb-proj__band.is-dragging .nb-proj__open {
+  opacity: 0;
+}
+
+.nb-proj__caption {
+  position: relative;
+  min-height: 52px;
+  text-align: center;
+  padding: 0 var(--nb-gutter);
+}
+.nb-proj__name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  animation: nb-proj-cap 600ms var(--nb-ease) both;
+}
+.nb-proj__name span {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--tone-fg-mute);
+}
+@keyframes nb-proj-cap {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+/* ---------- the picture (card and detail) ---------- */
+
+.nb-pv {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--tone);
+  color: var(--ink);
+  box-shadow: 0 34px 60px -34px rgba(0, 0, 0, 0.8);
+  container-type: size;
+}
+.nb-pv img,
+.nb-pv__name {
+  transition: transform 700ms var(--nb-ease);
+}
+.nb-pv--cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+/* a phone screen rising from the bottom edge */
+.nb-pv--inset img {
+  position: absolute;
+  left: 50%;
+  top: 11%;
+  width: 34%;
+  margin-left: -17%;
+  border-radius: 12px;
+  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.55);
+  transform-origin: 50% 0;
+}
+.nb-pv--ph {
+  display: grid;
+  place-items: center;
+}
+.nb-pv__name {
+  font-family: var(--nb-display);
+  font-size: clamp(30px, 14cqw, 150px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- detail ---------- */
+
+.nb-pd {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(360px, 1fr);
+  background: #0d0a08;
+  font-family: var(--nb-sans);
+  animation: nb-pd-in 600ms ease both;
+}
+/* the ground waits for the column to roll back (--back) before it fades with the flight */
+.nb-pd.is-leaving {
+  pointer-events: none;
+  animation: nb-pd-out 640ms ease calc(var(--back, 0ms) + 80ms) forwards;
+}
+.nb-pd.is-leaving .nb-pd__panel {
+  animation: nb-pd-panel-out 420ms var(--nb-ease) forwards;
+}
+/* only the ground fades: the picture flies on top of it */
+@keyframes nb-pd-in {
+  from { background-color: rgba(13, 10, 8, 0); }
+}
+@keyframes nb-pd-out {
+  to { background-color: rgba(13, 10, 8, 0); }
+}
+@keyframes nb-pd-panel-out {
+  to { opacity: 0; transform: translateX(64px); }
+}
+/* The pictures of a project: the first one is the frame that flew in from the card, the rest
+   follow as a collage in the same column, which scrolls on its own. */
+.nb-pd__media {
+  --pad: clamp(16px, 2vw, 28px);
+  min-height: 0;
+  padding: var(--pad);
+  overflow: hidden;
+}
+.nb-pd__media.has-reel {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.nb-pd__media.has-reel::-webkit-scrollbar {
+  display: none;
+}
+.nb-pd__media:focus-visible {
+  outline: 2px solid var(--nb-accent);
+  outline-offset: -6px;
+}
+.nb-pd__reel {
+  height: 100%;
+}
+.nb-pd__media.has-reel .nb-pd__reel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  height: auto;
+}
+.nb-pd__tile {
+  position: relative;
+  grid-column: 1 / -1;
+  margin: 0;
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--bg, #1d1712);
+  backface-visibility: hidden;
+}
+.nb-pd__tile.is-half {
+  grid-column: auto;
+}
+/* a project with one picture keeps it at full height, as before */
+.nb-pd__tile.is-lead {
+  overflow: visible;
+  background: none;
+  aspect-ratio: auto;
+  height: 100%;
+}
+.nb-pd__tile.is-lead.is-sized {
+  aspect-ratio: var(--ratio);
+  height: auto;
+  max-height: calc(100svh - var(--pad) * 2);
+}
+.nb-pd__tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.nb-pd__tile img.is-contain {
+  object-fit: contain;
+}
+.nb-pd__shade {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #0d0a08;
+  opacity: 0;
+  pointer-events: none;
+}
+.nb-pd__frame {
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 0;
+}
+.nb-pd__frame .nb-pv {
+  border-radius: 18px;
+}
+.nb-pd__frame .nb-pv--inset img {
+  width: auto;
+  height: 118%;
+  left: 50%;
+  margin-left: 0;
+  transform: translateX(-50%);
+  top: 8%;
+  border-radius: 18px;
+}
+
+.nb-pd__panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 26px clamp(24px, 3vw, 48px) 22px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--nb-paper);
+  color: #131313;
+  /* the picture moves first; the text follows once it is on its way */
+  animation: nb-pd-panel 800ms var(--nb-ease) 320ms both;
+}
+@keyframes nb-pd-panel {
+  from { opacity: 0; transform: translateX(48px); }
+}
+.nb-pd__back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 18px 0 14px;
+  border: 1px solid rgba(19, 19, 19, 0.16);
+  border-radius: 999px;
+  background: none;
+  color: #131313;
+  font: 600 15px/1 var(--nb-sans);
+  cursor: pointer;
+  transition: background-color 250ms ease, border-color 250ms ease;
+}
+.nb-pd__back:hover {
+  background: rgba(19, 19, 19, 0.05);
+  border-color: rgba(19, 19, 19, 0.28);
+}
+.nb-pd__back svg,
+.nb-pd__steps svg {
+  transition: transform 350ms var(--nb-ease);
+}
+.nb-pd__back:hover svg {
+  transform: translateX(-3px);
+}
+
+.nb-pd__content {
+  margin-top: clamp(28px, 7vh, 72px);
+  animation: nb-pd-content 700ms var(--nb-ease) both;
+}
+@keyframes nb-pd-content {
+  from { opacity: 0; transform: translateY(14px); }
+}
+.nb-pd__eyebrow {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(19, 19, 19, 0.55);
+}
+.nb-pd__eyebrow span {
+  margin: 0 4px;
+  color: var(--nb-accent);
+}
+.nb-pd__title {
+  margin: 0;
+  font-family: var(--nb-display);
+  font-weight: 400;
+  font-size: clamp(40px, 3.8vw, 64px);
+  line-height: 1;
+  color: #131313;
+  text-wrap: balance;
+}
+.nb-pd__title span {
+  color: var(--nb-accent);
+}
+.nb-pd__lede {
+  max-width: 24em;
+  margin: 20px 0 22px;
+  font-size: clamp(19px, 1.45vw, 22px);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: #131313;
+  text-wrap: pretty;
+}
+.nb-pd__body {
+  max-width: 36em;
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(19, 19, 19, 0.72);
+  text-wrap: pretty;
+}
+
+/* role, team and where: three short facts in a row, label over value */
+.nb-pd__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 18px 24px;
+  margin: 30px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid rgba(19, 19, 19, 0.12);
+}
+.nb-pd__facts dt {
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(19, 19, 19, 0.5);
+}
+.nb-pd__facts dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+/* the same pill tags as the Skills cards */
+.nb-pd__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.nb-pd__tags li {
+  padding: 5px 11px;
+  border: 1px solid rgba(19, 19, 19, 0.3);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+/* the same pill-and-arrow button as "Get in touch" */
+.nb-pd__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  margin-top: 26px;
+  padding: 0 6px 0 22px;
+  border-radius: 999px;
+  background: var(--nb-accent);
+  color: var(--nb-accent-ink);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  transition: background-color 200ms ease, transform 250ms var(--nb-ease);
+}
+.nb-pd__cta:hover {
+  background: #ff6d38;
+}
+.nb-pd__cta:active {
+  transform: scale(0.97);
+}
+.nb-pd__ctaArrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--nb-ink);
+  color: var(--nb-paper);
+  transition: transform 350ms var(--nb-ease);
+}
+.nb-pd__cta:hover .nb-pd__ctaArrow {
+  transform: rotate(45deg);
+}
+
+.nb-pd__steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 40px;
+}
+.nb-pd__steps button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 44px;
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 1px solid rgba(19, 19, 19, 0.14);
+  background: none;
+  color: #131313;
+  font-family: var(--nb-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.nb-pd__steps button:last-child {
+  align-items: flex-end;
+  text-align: right;
+}
+.nb-pd__steps small {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(19, 19, 19, 0.5);
+}
+.nb-pd__steps span {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 200ms ease;
+}
+.nb-pd__steps button:hover span {
+  color: #c43f0b;
+}
+.nb-pd__steps button:first-child:hover svg {
+  transform: translateX(-3px);
+}
+.nb-pd__steps button:last-child:hover svg {
+  transform: scaleX(-1) translateX(-3px);
+}
+.nb-pd button:focus-visible,
+.nb-pd a:focus-visible {
+  outline: 2px solid var(--nb-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 820px) {
+  .nb-proj__band { --card-w: 74vw; }
+  .nb-pd {
+    grid-template-columns: 1fr;
+    grid-template-rows: 46svh auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  /* the picture row is as tall as the first picture needs at that width, never taller than before */
+  .nb-pd.has-reel {
+    grid-template-rows: min(46svh, calc((100vw - 72px) / var(--lead-ratio) + 24px)) auto;
+  }
+  /* on a phone the pictures become a strip you swipe sideways */
+  .nb-pd__media { --pad: 12px; }
+  .nb-pd__media.has-reel {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 12px;
+  }
+  .nb-pd__media.has-reel .nb-pd__reel {
+    display: flex;
+    gap: 10px;
+    height: 100%;
+  }
+  .nb-pd__media.has-reel .nb-pd__tile {
+    flex: 0 0 auto;
+    height: 100%;
+    max-height: none;
+    width: auto;
+    max-width: calc(100vw - 48px);
+    scroll-snap-align: start;
+  }
+  /* the first picture leaves room for the next one to peek in */
+  .nb-pd__media.has-reel .nb-pd__tile.is-lead {
+    width: calc(100vw - 72px);
+    max-width: none;
+    aspect-ratio: auto;
+  }
+  .nb-pd__panel { overflow: visible; min-height: 54svh; }
+  .nb-pd__content { margin-top: 28px; }
+}
+@media (max-width: 640px) {
+  .nb-proj { padding-top: 88px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-proj__band,
+  .nb-proj.is-seen .nb-proj__band {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .nb-pd,
+  .nb-pd__panel,
+  .nb-pd__content,
+  .nb-proj__name {
+    animation: none;
+  }
+}

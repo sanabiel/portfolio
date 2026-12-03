@@ -1,0 +1,165 @@
+/* Experience: a sticky title on the left, cards that pile up on the right as the page scrolls. */
+
+.nb-exp {
+  --card-h: clamp(236px, 30vh, 272px);
+  --stick: 112px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(24px, 5vw, 96px);
+  padding: 120px var(--nb-gutter) 0;
+  color: var(--tone-fg);
+  font-family: var(--nb-sans);
+  transition: color 400ms ease;
+}
+
+.nb-exp__side {
+  position: sticky;
+  top: var(--stick);
+  align-self: start;
+}
+.nb-exp__title {
+  margin: 0;
+  font-family: var(--nb-display);
+  font-weight: 400;
+  font-size: clamp(44px, 5.4vw, 88px);
+  line-height: 1;
+}
+.nb-exp__title span {
+  color: var(--nb-accent);
+}
+/* ---------- the pile ---------- */
+
+.nb-exp__list {
+  --strip: 14px; /* how much of each card underneath shows above the pile */
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nb-exp__card {
+  position: sticky;
+  /* one line for every card; room above it for three edges of the pile */
+  top: calc(var(--stick) + var(--strip) * 3);
+  height: var(--card-h);
+}
+/* the finished pile holds for a moment before the section scrolls on */
+.nb-exp__tail {
+  height: 36vh;
+}
+.nb-exp__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100%;
+  padding: clamp(20px, 2vw, 28px) clamp(22px, 2.4vw, 34px);
+  overflow: hidden;
+  border: 1px solid rgba(19, 19, 19, 0.12);
+  border-radius: 22px;
+  background: #fffaf2;
+  color: #131313;
+  box-shadow: 0 -14px 34px -26px rgba(60, 30, 10, 0.45);
+  transform-origin: 50% 0;
+}
+.nb-exp__veil {
+  position: absolute;
+  inset: 0;
+  background: #e8dccb;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nb-exp__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.nb-exp__when {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border: 1px solid rgba(19, 19, 19, 0.18);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.nb-exp__when.is-now::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--nb-accent);
+  box-shadow: 0 0 0 0 rgba(255, 90, 31, 0.5);
+  animation: nb-exp-now 2.4s ease-out infinite;
+}
+@keyframes nb-exp-now {
+  70% { box-shadow: 0 0 0 7px rgba(255, 90, 31, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 90, 31, 0); }
+}
+.nb-exp__place {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(19, 19, 19, 0.5);
+}
+.nb-exp__where {
+  margin: auto 0 6px;
+  font-size: clamp(30px, 2.8vw, 44px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.nb-exp__role {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: rgba(19, 19, 19, 0.82);
+}
+.nb-exp__did {
+  max-width: 46em;
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(19, 19, 19, 0.62);
+  text-wrap: pretty;
+}
+
+@media (max-width: 820px) {
+  .nb-exp {
+    --stick: 84px;
+    --card-h: clamp(250px, 38svh, 300px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding-top: 96px;
+  }
+  .nb-exp__side {
+    position: relative;
+    top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .nb-exp__list {
+    --strip: 10px;
+  }
+  .nb-exp__did {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-exp__when.is-now::before {
+    animation: none;
+  }
+}

@@ -1,0 +1,192 @@
+/* Contact: the closing screen. Email first, then the details and the resume. */
+
+.nb-contact {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(120px, 18vh, 180px) var(--nb-gutter) 28px;
+  color: var(--tone-fg);
+  font-family: var(--nb-sans);
+  transition: color 400ms ease;
+}
+
+.nb-contact__title {
+  margin: 0;
+  font-family: var(--nb-display);
+  font-weight: 400;
+  font-size: clamp(68px, 11vw, 184px);
+  line-height: 0.95;
+}
+.nb-contact__title span {
+  color: var(--nb-accent);
+}
+.nb-contact__lead {
+  margin: clamp(18px, 3vh, 32px) 0 10px;
+  font-size: clamp(16px, 1.2vw, 18px);
+  color: var(--tone-fg-mute);
+}
+.nb-contact__mailRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+.nb-contact__mail {
+  color: var(--tone-fg);
+  font-size: clamp(24px, 3.6vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  background-image: linear-gradient(var(--nb-accent), var(--nb-accent));
+  background-size: 100% 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: color 200ms ease, background-size 350ms var(--nb-ease);
+  overflow-wrap: anywhere;
+}
+.nb-contact__mail:hover {
+  color: var(--nb-accent);
+  background-size: 100% 4px;
+}
+.nb-contact__copy {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--tone-line);
+  border-radius: 999px;
+  background: none;
+  color: var(--tone-fg);
+  font: 600 14px/1 var(--nb-sans);
+  cursor: pointer;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+.nb-contact__copy:hover {
+  border-color: var(--tone-fg-mute);
+  background: color-mix(in srgb, var(--tone-fg) 6%, transparent);
+}
+.nb-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.nb-contact__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.3fr);
+  gap: 28px;
+  margin-top: auto;
+  padding-top: 28px;
+  border-top: 1px solid var(--tone-line);
+}
+.nb-contact__main {
+  margin-bottom: clamp(56px, 12vh, 120px);
+}
+.nb-contact__grid h3 {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tone-fg-mute);
+}
+.nb-contact__grid p,
+.nb-contact__grid ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+.nb-contact__grid li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  color: var(--tone-fg);
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+.nb-contact__grid li a svg {
+  transition: transform 350ms var(--nb-ease);
+}
+.nb-contact__grid li a:hover {
+  color: var(--nb-accent);
+}
+.nb-contact__grid li a:hover svg {
+  transform: translate(2px, -2px);
+}
+.nb-contact__time {
+  color: var(--tone-fg-mute);
+  font-variant-numeric: tabular-nums;
+}
+.nb-contact__time b {
+  font-weight: 600;
+  color: var(--tone-fg);
+}
+
+.nb-contact__resume {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 10px;
+}
+.nb-contact .nb-cta:hover .nb-cta__arrow {
+  transform: translateY(2px);
+}
+.nb-contact__file {
+  font-size: 13px;
+  color: var(--tone-fg-mute);
+}
+
+.nb-contact__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 40px;
+  font-size: 13px;
+  color: var(--tone-fg-mute);
+}
+.nb-contact__foot p {
+  margin: 0;
+}
+.nb-contact__foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--tone-fg-mute);
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+.nb-contact__foot a:hover {
+  color: var(--tone-fg);
+}
+
+.nb-contact a:focus-visible,
+.nb-contact button:focus-visible {
+  outline: 2px solid var(--nb-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (max-width: 900px) {
+  .nb-contact__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nb-contact__resume {
+    grid-column: 1 / -1;
+    align-items: flex-start;
+  }
+}
+@media (max-width: 640px) {
+  .nb-contact .nb-cta {
+    display: inline-flex;
+  }
+}

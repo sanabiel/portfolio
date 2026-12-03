@@ -1,0 +1,495 @@
+/* Landing hero: fonts, tokens and layout. Scroll + cursor motion live in HeroScroll.tsx. */
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/archivo-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Shrikhand";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/shrikhand-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Shrikhand";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/shrikhand-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --nb-ink: #131313;
+  --nb-ink-2: #1d1c1b;
+  --nb-paper: #f6f1ea;
+  --nb-paper-dim: rgba(246, 241, 234, 0.62);
+  --nb-line: rgba(246, 241, 234, 0.16);
+  --nb-accent: #ff5a1f;
+  --nb-accent-ink: #1a0a03;
+  --nb-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --nb-display: "Shrikhand", "Archivo", serif;
+  --nb-gutter: clamp(16px, 4.2vw, 80px);
+  --nb-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* text that follows the page tone (set by useSectionFlow) */
+  --tone-fg: var(--nb-paper);
+  --tone-fg-soft: rgba(246, 241, 234, 0.8);
+  --tone-fg-mute: rgba(246, 241, 234, 0.55);
+  --tone-line: var(--nb-line);
+}
+:root[data-tone="light"] {
+  --tone-fg: #131313;
+  --tone-fg-soft: rgba(19, 19, 19, 0.78);
+  --tone-fg-mute: rgba(19, 19, 19, 0.56);
+  --tone-line: rgba(19, 19, 19, 0.14);
+}
+
+::selection {
+  background: var(--nb-accent);
+  color: var(--nb-accent-ink);
+}
+
+/* ---------- Nav ---------- */
+
+.nb-nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  padding: 18px var(--nb-gutter) 0;
+  pointer-events: none;
+  font-family: var(--nb-sans);
+}
+.nb-nav__bar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  width: 100%;
+  max-width: 100%;
+  padding: 8px 8px 8px 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition:
+    max-width 700ms var(--nb-ease),
+    padding 700ms var(--nb-ease),
+    background-color 500ms ease,
+    border-color 500ms ease,
+    box-shadow 500ms ease;
+}
+.nb-nav.is-compact .nb-nav__bar {
+  max-width: 940px;
+  padding: 8px 8px 8px 28px;
+  background: rgba(29, 28, 27, 0.72);
+  border-color: var(--nb-line);
+  box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+.nb-logo {
+  font-weight: 900;
+  font-size: 26px;
+  letter-spacing: -0.03em;
+  color: var(--tone-fg);
+  text-decoration: none;
+  line-height: 1;
+  transition: color 400ms ease;
+}
+.nb-logo span {
+  color: var(--nb-accent);
+}
+.nb-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nb-nav__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  color: var(--tone-fg);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  background-image: linear-gradient(var(--nb-accent), var(--nb-accent));
+  background-size: 0% 2px;
+  background-repeat: no-repeat;
+  background-position: 14px calc(100% - 10px);
+  transition: background-size 350ms var(--nb-ease), color 400ms ease;
+}
+.nb-nav__links a:hover,
+.nb-nav__links a[aria-current="true"] {
+  background-size: calc(100% - 28px) 2px;
+}
+.nb-nav__links a[aria-current="true"] {
+  color: #ffd2bb;
+}
+:root[data-tone="light"] .nb-nav__links a[aria-current="true"] {
+  color: #b83a0c;
+}
+:root[data-tone="light"] .nb-nav.is-compact .nb-nav__bar {
+  background: rgba(246, 241, 234, 0.74);
+  border-color: rgba(19, 19, 19, 0.1);
+  box-shadow: 0 12px 40px -16px rgba(60, 30, 10, 0.3);
+}
+.nb-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 0 6px 0 24px;
+  border-radius: 999px;
+  background: var(--nb-accent);
+  color: var(--nb-accent-ink);
+  font-family: var(--nb-sans);
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  transition: transform 250ms var(--nb-ease), background-color 200ms ease;
+}
+.nb-cta__arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--nb-ink);
+  color: var(--nb-paper);
+  transition: transform 350ms var(--nb-ease);
+}
+.nb-cta:hover {
+  background: #ff6d38;
+}
+.nb-cta:hover .nb-cta__arrow {
+  transform: rotate(-45deg);
+}
+.nb-cta:active {
+  transform: scale(0.97);
+}
+.nb-menu-btn {
+  display: none;
+}
+.nb-nav a:focus-visible,
+.nb-nav button:focus-visible {
+  outline: 2px solid var(--nb-accent);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+.nb-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 96px var(--nb-gutter) 40px;
+  background: var(--nb-ink);
+  font-family: var(--nb-sans);
+}
+.nb-sheet a {
+  color: var(--nb-paper);
+  font-weight: 900;
+  font-size: clamp(40px, 12vw, 64px);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-decoration: none;
+}
+.nb-sheet a:hover {
+  color: var(--nb-accent);
+}
+
+/* ---------- Hero ---------- */
+
+body {
+  background-color: #131313;
+  transition: none;
+}
+/* the page colour, blended on scroll by useSectionFlow */
+.nb-flow-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #131313;
+  contain: strict;
+}
+
+.nb-hero {
+  position: relative;
+  color: var(--nb-paper);
+  font-family: var(--nb-sans);
+}
+.nb-hero__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+.nb-hero__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 96px var(--nb-gutter) 24px;
+  perspective: 1100px;
+}
+.nb-hero__lede {
+  margin: 0 0 clamp(10px, 2.2vh, 28px);
+  max-width: 34ch;
+  font-size: clamp(19px, 2.3vw, 40px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+  will-change: opacity, transform;
+}
+.nb-title {
+  --t: min(12.2vw, 19svh);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: var(--t);
+  line-height: 0.86;
+  text-align: center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.nb-title__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  white-space: nowrap;
+}
+.nb-title__row--sans {
+  font-family: var(--nb-sans);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+.nb-title__row--display {
+  margin-top: 0.04em;
+  font-family: var(--nb-display);
+  font-size: 0.86em;
+  letter-spacing: -0.01em;
+  line-height: 1.02;
+}
+.nb-word {
+  display: inline-flex;
+  transform-style: preserve-3d;
+}
+.nb-ch {
+  display: inline-block;
+  /* Each letter is its own layer, sized to its box. Shrikhand's slanted glyphs (and the
+     extruded shadow) reach past that box, so pad the box and cancel the padding with
+     negative margins: the layout stays the same and nothing gets cut off. */
+  padding: 0.18em 0.14em;
+  margin: -0.18em -0.14em;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.nb-ch__in {
+  display: inline-block;
+}
+.nb-dot {
+  display: inline-block;
+  color: var(--nb-accent);
+}
+.nb-slot {
+  display: inline-block;
+  flex: none;
+  width: 1.42em;
+  height: 0.9em;
+  margin: 0 0.06em 0 0.12em;
+}
+
+.nb-media {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #2b1714;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+  transform-origin: 50% 50%;
+  will-change: transform, width, height, top, left;
+}
+.nb-media__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.nb-media__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(19, 19, 19, 0.35), rgba(19, 19, 19, 0.75));
+  opacity: 0;
+}
+.nb-intro {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 var(--nb-gutter);
+  opacity: 0;
+  pointer-events: none;
+}
+.nb-intro p {
+  margin: 0;
+  max-width: 23ch;
+  font-size: clamp(28px, 4vw, 64px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-align: center;
+  text-wrap: balance;
+}
+.nb-intro__w {
+  display: inline-block;
+  /* same as .nb-ch: room for the slanted display words, cancelled by the margins */
+  padding: 0.14em 0.16em;
+  margin: -0.14em 0.08em -0.14em -0.16em;
+  opacity: 0.18;
+  will-change: opacity;
+}
+.nb-intro__w--display {
+  font-family: var(--nb-display);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.nb-strip {
+  position: relative;
+  z-index: 1;
+  margin: 0 var(--nb-gutter);
+  padding: 22px 0 26px;
+  border-top: 1px solid var(--nb-line);
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  will-change: opacity;
+}
+.nb-strip li {
+  display: flex;
+  gap: 10px;
+  white-space: nowrap;
+}
+.nb-strip b {
+  color: var(--nb-accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* entrance, once on load */
+@keyframes nb-rise {
+  from { transform: translateY(0.6em) rotate(4deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes nb-fade {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes nb-pop {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+.nb-ch__in {
+  animation: nb-rise 1000ms var(--nb-ease) both;
+  animation-delay: calc(150ms + var(--i) * 45ms);
+}
+.nb-hero__lede-in {
+  display: inline-block;
+  animation: nb-fade 900ms var(--nb-ease) 80ms both;
+}
+.nb-media__pop {
+  position: absolute;
+  inset: 0;
+  animation: nb-pop 1100ms var(--nb-ease) 350ms both;
+}
+.nb-strip-in {
+  animation: nb-fade 900ms var(--nb-ease) 700ms both;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .nb-nav__links { display: none; }
+  .nb-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 20px;
+    border: 1px solid var(--nb-line);
+    border-radius: 999px;
+    background: rgba(29, 28, 27, 0.6);
+    color: var(--nb-paper);
+    font: 600 16px/1 var(--nb-sans);
+    transition: background-color 400ms ease, color 400ms ease, border-color 400ms ease;
+    cursor: pointer;
+  }
+  .nb-nav__right { display: flex; gap: 8px; align-items: center; }
+  .nb-nav.is-compact .nb-nav__bar { max-width: 640px; padding-left: 22px; }
+  :root[data-tone="light"] .nb-menu-btn {
+    background: rgba(246, 241, 234, 0.6);
+    border-color: rgba(19, 19, 19, 0.16);
+    color: #131313;
+  }
+}
+@media (max-width: 640px) {
+  .nb-cta { display: none; }
+  .nb-nav { padding-top: 12px; }
+  .nb-nav.is-compact .nb-nav__bar { padding: 6px 6px 6px 20px; }
+  .nb-title { --t: min(16.4vw, 17svh); }
+  .nb-slot { width: 1.05em; height: 0.82em; }
+  .nb-media { border-radius: 14px; }
+  .nb-strip { font-size: 12px; justify-content: space-between; }
+  .nb-strip li.nb-strip__extra { display: none; }
+}
+@media (max-width: 900px) and (min-width: 641px) {
+  .nb-strip li.nb-strip__extra:nth-child(3) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-ch__in,
+  .nb-hero__lede-in,
+  .nb-media__pop,
+  .nb-strip-in {
+    animation: none;
+  }
+}

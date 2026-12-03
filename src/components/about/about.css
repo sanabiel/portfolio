@@ -1,0 +1,139 @@
+/* About: a short intro column on the left, the physics lanyard on the right. Tokens come from hero.css. */
+
+.nb-about {
+  position: relative;
+  color: var(--tone-fg);
+  transition: color 400ms ease;
+  font-family: var(--nb-sans);
+  overflow: hidden;
+}
+.nb-about__wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 96px);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 120px var(--nb-gutter) 80px;
+}
+.nb-about__text {
+  max-width: 33rem;
+}
+.nb-about__text > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 900ms var(--nb-ease),
+    transform 900ms var(--nb-ease);
+}
+.nb-about__text > :nth-child(2) { transition-delay: 80ms; }
+.nb-about__text > :nth-child(3) { transition-delay: 160ms; }
+.nb-about__text > :nth-child(4) { transition-delay: 240ms; }
+.nb-about__text > :nth-child(5) { transition-delay: 320ms; }
+.nb-about.is-seen .nb-about__text > * {
+  opacity: 1;
+  transform: none;
+}
+
+.nb-about__title {
+  margin: 0 0 22px;
+  font-family: var(--nb-display);
+  font-weight: 400;
+  font-size: clamp(38px, 3.5vw, 54px);
+  line-height: 1;
+  letter-spacing: -0.005em;
+}
+.nb-about__title span {
+  color: var(--nb-accent);
+}
+.nb-about__lead {
+  margin: 0 0 14px;
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.6;
+  color: var(--tone-fg-soft);
+  text-wrap: pretty;
+}
+
+.nb-about__foot {
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid var(--tone-line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+.nb-about__meta {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tone-fg-mute);
+}
+.nb-about__links {
+  display: flex;
+  gap: 4px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nb-about__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--tone-fg);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  background-image: linear-gradient(var(--nb-accent), var(--nb-accent));
+  background-size: 100% 1px;
+  background-position: 0 calc(100% - 10px);
+  background-repeat: no-repeat;
+  transition: background-size 350ms var(--nb-ease), color 200ms ease;
+}
+.nb-about__links a:hover {
+  color: var(--nb-accent);
+  background-size: 100% 2px;
+}
+.nb-about__links a:focus-visible {
+  outline: 2px solid var(--nb-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.nb-lanyard {
+  position: relative;
+  align-self: stretch;
+  min-height: 660px;
+}
+.nb-lanyard__canvas {
+  position: absolute;
+  inset: -120px 0 -80px 0; /* reach the top edge of the section so the straps hang from it */
+}
+
+@media (max-width: 860px) {
+  .nb-about__wrap {
+    grid-template-columns: 1fr;
+    padding-top: 0;
+  }
+  .nb-lanyard {
+    order: -1;
+    min-height: 70svh;
+  }
+  .nb-lanyard__canvas {
+    inset: 0;
+  }
+  .nb-about__text {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-about__text > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
