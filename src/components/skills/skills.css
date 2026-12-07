@@ -1,4 +1,4 @@
-/* Skills: a pinned row of tilted cards that slides sideways as the page scrolls. */
+/* Skills: a row of tilted cards you swipe sideways; scrolling up and down passes straight through. */
 
 .nb-skills {
   position: relative;
@@ -7,10 +7,9 @@
   font-family: var(--nb-sans);
 }
 .nb-skills__stage {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -55,12 +54,34 @@
 .nb-skills__track {
   display: flex;
   gap: clamp(14px, 1.6vw, 24px);
-  padding: 18px var(--nb-gutter);
-  will-change: transform;
+  /* room above and below for the tilt, the lift on hover and the shadow */
+  padding: 40px var(--nb-gutter) 56px;
+  margin: -22px 0 -38px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 var(--nb-gutter);
+  scrollbar-width: none;
+  cursor: grab;
+}
+.nb-skills__track::-webkit-scrollbar {
+  display: none;
+}
+.nb-skills__track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+.nb-skills__track:focus-visible {
+  outline: 2px solid var(--nb-accent);
+  outline-offset: -4px;
+  border-radius: 12px;
 }
 
 .nb-skill {
   flex: none;
+  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -131,19 +152,6 @@
 .nb-skill--orange .nb-skill__tags li,
 .nb-skill--peach .nb-skill__tags li { border-color: rgba(26, 10, 3, 0.35); }
 .nb-skill--cognac .nb-skill__tags li { border-color: rgba(255, 244, 232, 0.45); }
-
-/* reduced motion: a plain sideways-scrolling row */
-.nb-skills.is-static .nb-skills__stage {
-  position: relative;
-  height: auto;
-  min-height: 100svh;
-}
-.nb-skills.is-static .nb-skills__track {
-  overflow-x: auto;
-}
-.nb-skills.is-static .nb-skills__progress {
-  display: none;
-}
 
 @media (max-width: 640px) {
   .nb-skills__stage { padding-top: 88px; }

@@ -13,7 +13,7 @@ import {
 } from "@react-three/rapier"
 
 /** Swap for a real ID photo whenever you have one (portrait, 3:4 works best). */
-const CARD_PHOTO = "/images/profile.jpg"
+const CARD_PHOTO = "/images/nabiel.jpg"
 
 /* The ID card is a real CR80 card in portrait (54 × 85.6 mm); the leather sleeve wraps it. */
 const WIN_W = 1.44

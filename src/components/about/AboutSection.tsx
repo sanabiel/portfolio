@@ -48,12 +48,16 @@ export default function AboutSection() {
             Hi, I'm Nabiel<span>.</span>
           </h2>
           <p className="nb-about__lead">
-            I'm a Computer Science student at Universitas Indonesia, finishing in 2026. I grew up in West Jakarta.
+            I'm a Computer Science graduate from Universitas Indonesia, based in West Jakarta.
           </p>
           <p className="nb-about__lead">
-            Most of my projects start with interviews. I've sat down with kids, teachers and parents for an AR learning
-            app, with Bank Indonesia staff for an internal tool, and with people at partner events testing a shared
-            photo roll. Then I design the thing, build it, and often keep the team on schedule.
+            I'm curious about why people use things the way they do, and what would make it easier for them. That
+            curiosity is what led me to product management: talking to users, working out what they actually need, and
+            getting the team to build toward it. The part I enjoy most is seeing that work change something for the
+            people who use it.
+          </p>
+          <p className="nb-about__lead">
+            I'm happiest when I'm learning something new, so I keep picking projects that stretch what I know.
           </p>
           <p className="nb-about__lead">Away from the laptop I play tennis and hang out with friends.</p>
           <div className="nb-about__foot">

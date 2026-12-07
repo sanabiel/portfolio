@@ -120,14 +120,12 @@ export default function ProjectsSection() {
       render()
     }
 
-    // Wheel: the row takes the scroll only once it sits fully on screen, so a visitor scrolling
-    // down the page settles on the section first instead of being caught halfway.
+    // Wheel: only a sideways scroll (trackpad swipe, shift + wheel) moves the row. Up and down
+    // always belong to the page, so scrolling past the section never gets caught here.
     const onWheel = (e: WheelEvent) => {
       if (e.ctrlKey) return
-      const r = band.getBoundingClientRect()
-      if (r.top < -2 || r.bottom > window.innerHeight + 2) return
-      const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY
-      if (!d) return
+      const d = e.deltaX || (e.shiftKey ? e.deltaY : 0)
+      if (!d || Math.abs(e.deltaX) < Math.abs(e.deltaY) * 0.8) return
       e.preventDefault()
       target += d * (e.deltaMode === 1 ? 32 : 1)
       kick()

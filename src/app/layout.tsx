@@ -3,8 +3,8 @@ import "@/app/globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 
 export const metadata = {
-  title: "Information Student Portfolio",
-  description: "A portfolio website for an information science student",
+  title: "Nabiel Ahmad Ardhityo, portfolio",
+  description: "Portfolio of Nabiel Ahmad Ardhityo, a Computer Science graduate from Universitas Indonesia",
 }
 
 export default function RootLayout({

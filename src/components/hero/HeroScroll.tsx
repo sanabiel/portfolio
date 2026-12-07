@@ -7,13 +7,13 @@ import { useActiveSection } from "../flow/useSectionFlow"
 export const HERO_IMAGE = "/images/hero-placeholder.svg"
 const HERO_ALT = "Placeholder for Nabiel's photo"
 
-const LEDE = "A Computer Science student who designs, builds and ships"
+const LEDE = "A Computer Science graduate who designs, builds and ships"
 const INTRO: { text: string; display?: boolean }[] = [
   { text: "I'm" },
   { text: "Nabiel", display: true },
   { text: "Ahmad", display: true },
   { text: "Ardhityo,", display: true },
-  ..."a Computer Science student at Universitas Indonesia who takes products from user research to shipped code."
+  ..."a Computer Science graduate from Universitas Indonesia who takes products from user research to shipped code."
     .split(" ")
     .map((text) => ({ text })),
 ]
